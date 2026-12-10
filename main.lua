@@ -33,10 +33,10 @@ local card_catalog = {
     { id = "card-dialogs",     page = 0, keywords = "dialog dialogs menu menus context chooser file clipboard copy paste granite" },
     { id = "card-text-inputs", page = 1, keywords = "text entry entries field search mode segmented density compact spacious" },
     { id = "card-hig",         page = 1, keywords = "hig pantheon apple ergonomics focus tab keyboard" },
-    { id = "card-typography",  page = 2, keywords = "font inter mono monospace title caption badge code gfnt accent heading body" },
-    { id = "card-vector",      page = 3, keywords = "gvec vector artwork linear svg" },
+    { id = "card-typography",  page = 2, keywords = "font inter mono monospace title caption badge code glyf accent heading body" },
+    { id = "card-vector",      page = 3, keywords = "vex vector artwork linear svg" },
     { id = "card-cursors",     page = 3, keywords = "cursor cursors animated progress wait pointer text grab grabbing crosshair zoom help not-allowed" },
-    { id = "card-icon-pack",   page = 3, keywords = "pack gvp symbolic grid folder terminal files settings network" }
+    { id = "card-icon-pack",   page = 3, keywords = "pack vpk symbolic grid folder terminal files settings network" }
 }
 
 local function trim_lower(s)
@@ -158,7 +158,7 @@ end
 
 function on_show_toast()
     record_event("Toast shown")
-    ui_show_toast("Milotic Showcase — 0% idle CPU & linear-light GVEC!")
+    ui_show_toast("Milotic Showcase — 0% idle CPU & linear-light VEX!")
 end
 
 function on_btn_standard()

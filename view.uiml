@@ -24,7 +24,7 @@
                     </box>
                     <box id="nav-icons" on-click="on_nav_icons">
                         <icon name="view-grid-symbolic" size="16"/>
-                        <label>Icons &amp; GVEC</label>
+                        <label>Icons &amp; VEX</label>
                     </box>
                 </list-box>
                 <box class="status-card">
@@ -147,7 +147,7 @@
                             <label class="caption wrap-text">Caption 11pt — Secondary explanatory copy with 6pt and 12pt HIG rhythm.</label>
                             <box class="row spaced">
                                 <label class="accent-label">Aqua Accent Highlight</label>
-                                <label class="badge">GFNT</label>
+                                <label class="badge">GLYF</label>
                             </box>
                             <box class="code-well">
                                 <label class="monospace wrap-text">ui_set_text("status-event", "Hello from Kahlua 5.5")</label>
@@ -160,17 +160,17 @@
                     <box class="content-area">
                         <box id="card-vector" class="card">
                             <box class="row spaced">
-                                <vector src="icon.gvec" width="64" height="64"/>
+                                <vector src="icon.vex" width="64" height="64"/>
                                 <box class="tight grow-col">
-                                    <label class="title-3">Direct Bundle GVEC v1 Artwork</label>
-                                    <label class="dim-label wrap-text">Rendered analytically from this bundle&apos;s own icon.gvec using 12-bit IEC 61966-2-1 linear-light compositing.</label>
+                                    <label class="title-3">Direct Bundle VEX v1 Artwork</label>
+                                    <label class="dim-label wrap-text">Rendered analytically from this bundle&apos;s own icon.vex using 12-bit IEC 61966-2-1 linear-light compositing.</label>
                                 </box>
                             </box>
                         </box>
 
                         <box id="card-cursors" class="card">
-                            <label class="title-3">Cursors &amp; Animated GVEC</label>
-                            <label class="caption wrap-text">Hover any chip to preview live Retina GVEC cursors with dynamic hotspots. Progress and Wait animate with 0% idle CPU when static.</label>
+                            <label class="title-3">Cursors &amp; Animated VEX</label>
+                            <label class="caption wrap-text">Hover any chip to preview live Retina VEX cursors with dynamic hotspots. Progress and Wait animate with 0% idle CPU when static.</label>
                             <grid columns="4" gap="8">
                                 <box class="cursor-chip cur-default">
                                     <label class="caption">default</label>
@@ -212,7 +212,7 @@
                         </box>
 
                         <box id="card-icon-pack" class="card">
-                            <label class="title-3">System Icon Pack (icons.gvp)</label>
+                            <label class="title-3">System Icon Pack (icons.vpk)</label>
                             <grid columns="4" gap="12">
                                 <box class="icon-tile">
                                     <icon name="applications-development" size="32"/>
