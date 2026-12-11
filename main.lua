@@ -253,13 +253,21 @@ end
 
 function on_demo_menu(nid, x, y)
     record_event("Opened Context Menu")
-    ui_show_menu(x, y, {
-        { id = "open", label = "Open File...", icon = "document-open-symbolic", accel = "Ctrl+O" },
-        { id = "copy", label = "Copy Sample Text", icon = "edit-copy-symbolic", accel = "Ctrl+C" },
-        { separator = true },
-        { id = "disabled", label = "Unavailable Action", disabled = true },
-        { id = "reset", label = "Reset Counter", icon = "window-close-symbolic", accel = "Del", destructive = true }
-    }, "on_menu_choice")
+    ui_show_menu({
+        anchor = (x ~= nil and y ~= nil) and { x = x, y = y } or "cursor",
+        placement = "bottom-start",
+        offset = { 2, 2 },
+        flip = true,
+        shift = true,
+        items = {
+            { id = "open", label = "Open File...", icon = "document-open-symbolic", accel = "Ctrl+O" },
+            { id = "copy", label = "Copy Sample Text", icon = "edit-copy-symbolic", accel = "Ctrl+C" },
+            { separator = true },
+            { id = "disabled", label = "Unavailable Action", disabled = true },
+            { id = "reset", label = "Reset Counter", icon = "window-close-symbolic", accel = "Del", destructive = true }
+        },
+        on_select = "on_menu_choice"
+    })
 end
 
 function on_menu_choice(id)
