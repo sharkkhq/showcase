@@ -20,6 +20,8 @@
     background: @view-bg;
     border: 1pt @border-subtle;
     border-radius: 6pt;
+    inner-highlight: 1pt @inner-highlight;
+    shadow: 0pt 1pt 2pt @shadow-subtle;
 }
 
 .between {
@@ -58,18 +60,20 @@
     justify: center;
     padding: 12pt 8pt;
     gap: 6pt;
-    background: @window-bg;
+    background: @sidebar-bg;
     border: 1pt @border-subtle;
     border-radius: 6pt;
+    shadow: 0pt 1pt 1pt @shadow-subtle;
 }
 
 .cursor-chip {
     align: center;
     justify: center;
     padding: 8pt 6pt;
-    background: @window-bg;
+    background: @sidebar-bg;
     border: 1pt @border-subtle;
     border-radius: 6pt;
+    shadow: 0pt 1pt 1pt @shadow-subtle;
 }
 
 .cursor-chip.animated {
