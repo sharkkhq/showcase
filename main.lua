@@ -251,9 +251,9 @@ function on_density_change(idx)
     record_event("Density: " .. name)
 end
 
-function on_demo_menu()
+function on_demo_menu(nid, x, y)
     record_event("Opened Context Menu")
-    ui_show_menu(300, 260, {
+    ui_show_menu(x, y, {
         { id = "open", label = "Open File...", icon = "document-open-symbolic", accel = "Ctrl+O" },
         { id = "copy", label = "Copy Sample Text", icon = "edit-copy-symbolic", accel = "Ctrl+C" },
         { separator = true },

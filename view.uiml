@@ -100,7 +100,7 @@
                             </box>
                         </box>
 
-                        <box id="card-dialogs" class="card">
+                        <box id="card-dialogs" class="card" on-context-menu="on_demo_menu">
                             <label class="title-3">Dialogs &amp; Menus</label>
                             <label class="caption wrap-text">Elementary context menus with symbolic icons and keyboard shortcuts, modal Granite dialogs, native file chooser, and clipboard.</label>
                             <box class="row spaced wrap-row">
