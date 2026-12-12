@@ -156,9 +156,13 @@ function on_search(text)
     end
 end
 
-function on_show_toast()
+function on_show_toast(id)
     record_event("Toast shown")
-    ui_show_toast("Milotic Showcase — 0% idle CPU & linear-light VEX!")
+    if id == "btn-toast-hdr" then
+        ui_show_toast("Milotic Showcase — top-end adaptive toast!", { placement = "top-end", offset = { 0, 52 }, duration_ms = 2500 })
+    else
+        ui_show_toast("Milotic Showcase — 0% idle CPU & linear-light VEX!")
+    end
 end
 
 function on_btn_standard()
@@ -324,7 +328,7 @@ function on_demo_copy()
     ui_clipboard_copy("Hello from Milotic Showcase!")
     ui_set_text("dialog-status", "Copied sample text to clipboard")
     record_event("Clipboard Copy")
-    ui_show_toast("Copied to system clipboard")
+    ui_show_toast("Copied to system clipboard", { anchor = "btn-demo-copy", placement = "top", offset = { 0, 8 }, duration_ms = 2000 })
 end
 
 function on_demo_paste()
