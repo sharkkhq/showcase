@@ -122,7 +122,7 @@ function on_search(text)
 
     -- 1. Direct section-name match jumps to that section with all its cards visible
     for i = 1, #section_keywords do
-        if string.find(section_keywords[i].keywords, q) ~= nil then
+        if string.find(section_keywords[i].keywords, q, 1, true) ~= nil then
             local target_page = section_keywords[i].page
             show_all_cards()
             select_page(target_page)
@@ -136,7 +136,7 @@ function on_search(text)
     local match_count = 0
     for i = 1, #card_catalog do
         local c = card_catalog[i]
-        if string.find(c.keywords, q) ~= nil then
+        if string.find(c.keywords, q, 1, true) ~= nil then
             ui_remove_class(c.id, "hidden")
             if first_page == nil then
                 first_page = c.page
