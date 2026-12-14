@@ -159,9 +159,9 @@ end
 function on_show_toast(id)
     record_event("Toast shown")
     if id == "btn-toast-hdr" then
-        ui_show_toast("Milotic Showcase — top-end adaptive toast!", { placement = "top-end", offset = { 0, 52 }, duration_ms = 2500 })
+        ui_show_toast("Notification shown at top right", { placement = "top-end", offset = { 0, 52 }, duration_ms = 2500 })
     else
-        ui_show_toast("Milotic Showcase — 0% idle CPU & linear-light VEX!")
+        ui_show_toast("Sample notification")
     end
 end
 
@@ -213,16 +213,28 @@ function on_switch_toggle(checked)
     end
 end
 
+local check_labels = {
+    ["chk-a"] = "Retina scaling",
+    ["chk-b"] = "Mixed selection",
+    ["chk-c"] = "Layout guides"
+}
+
+local radio_labels = {
+    ["rad-1"] = "Balanced",
+    ["rad-2"] = "High performance",
+    ["rad-3"] = "Power saver"
+}
+
 function on_check_toggle(checked, id)
     local state = "unchecked"
     if checked then
         state = "checked"
     end
-    record_event(id .. ": " .. state)
+    record_event((check_labels[id] or id) .. ": " .. state)
 end
 
 function on_radio_toggle(checked, id)
-    record_event("Radio: " .. id)
+    record_event("Mode: " .. (radio_labels[id] or id))
 end
 
 function on_slider_change(val)
@@ -288,10 +300,10 @@ function on_menu_choice(id)
 end
 
 function on_demo_dialog()
-    record_event("Opened MessageDialog")
+    record_event("Opened dialog")
     ui_show_dialog({
         title = "Reset Showcase Counter?",
-        body = "This confirms the Granite MessageDialog with a clear destructive action verb and Escape/Cancel dismissal.",
+        body = "This will reset the interaction counter back to zero.",
         icon = "dialog-warning-symbolic",
         cancel_label = "Cancel",
         confirm_label = "Reset Counter",

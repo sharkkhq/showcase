@@ -1,6 +1,6 @@
 name = "Showcase"
 identifier = "ruby.showcase"
-summary = "Milotic UI kit, UIML, CSS, and VEX showcase"
+summary = "Preview interface controls, typography, and icons"
 category = "Development"
 runtime = "kahlua"
 entry = "main.lua"

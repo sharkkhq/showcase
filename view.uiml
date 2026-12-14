@@ -69,15 +69,15 @@
                             <box class="separator"/>
                             <grid columns="2" gap="12">
                                 <box class="tight">
-                                    <label class="title-4">CheckBoxes</label>
+                                    <label class="title-4">Checkboxes</label>
                                     <check-box id="chk-a" checked="true" on-toggle="on_check_toggle">Enable Retina scaling</check-box>
                                     <check-box id="chk-b" mixed="true" on-toggle="on_check_toggle">Mixed selection state</check-box>
-                                    <check-box id="chk-c" on-toggle="on_check_toggle">Show damage outlines</check-box>
+                                    <check-box id="chk-c" on-toggle="on_check_toggle">Show layout guides</check-box>
                                 </box>
                                 <box class="tight">
-                                    <label class="title-4">RadioButtons</label>
-                                    <radio-button id="rad-1" group="pace" checked="true" on-toggle="on_radio_toggle">Balanced pacing</radio-button>
-                                    <radio-button id="rad-2" group="pace" on-toggle="on_radio_toggle">Low-latency scanout</radio-button>
+                                    <label class="title-4">Radio Buttons</label>
+                                    <radio-button id="rad-1" group="pace" checked="true" on-toggle="on_radio_toggle">Balanced</radio-button>
+                                    <radio-button id="rad-2" group="pace" on-toggle="on_radio_toggle">High performance</radio-button>
                                     <radio-button id="rad-3" group="pace" on-toggle="on_radio_toggle">Power saver</radio-button>
                                 </box>
                             </grid>
@@ -102,7 +102,7 @@
 
                         <box id="card-dialogs" class="card" on-context-menu="on_demo_menu">
                             <label class="title-3">Dialogs &amp; Menus</label>
-                            <label class="caption wrap-text">Elementary context menus with symbolic icons and keyboard shortcuts, modal Granite dialogs, native file chooser, and clipboard.</label>
+                            <label class="caption wrap-text">Context menus with shortcuts, confirmation dialogs, file chooser, and clipboard.</label>
                             <box class="row spaced wrap-row">
                                 <button id="btn-demo-menu" icon="open-menu-symbolic" on-click="on_demo_menu">Context Menu</button>
                                 <button id="btn-demo-dialog" icon="dialog-information-symbolic" on-click="on_demo_dialog">Message Dialog</button>
@@ -110,7 +110,7 @@
                                 <button id="btn-demo-copy" icon="edit-copy-symbolic" on-click="on_demo_copy">Copy Sample</button>
                                 <button id="btn-demo-paste" icon="edit-paste-symbolic" on-click="on_demo_paste">Paste</button>
                             </box>
-                            <label id="dialog-status" class="dim-label wrap-text">Right-click the HeaderBar or any text field for built-in menus.</label>
+                            <label id="dialog-status" class="dim-label wrap-text">Right-click the title bar or any text field for menus.</label>
                         </box>
                     </box>
                 </scroll-view>
@@ -123,14 +123,14 @@
                             <text-field id="demo-text" placeholder="Type a window note..." on-input="on_text_input" on-submit="on_text_submit"/>
                             <label id="text-echo" class="dim-label wrap-text">Live value: (empty)</label>
                             <box class="separator"/>
-                            <label class="title-4">Segmented ModeButtons</label>
+                            <label class="title-4">Segmented Buttons</label>
                             <mode-buttons id="density-mode" items="Compact|Comfortable|Spacious" selected="1" on-change="on_density_change"/>
                             <label id="density-label" class="caption">Layout density: Comfortable</label>
                         </box>
 
                         <box id="card-hig" class="card">
-                            <label class="title-3">Pantheon &amp; Apple HIG Ergonomics</label>
-                            <label class="dim-label wrap-text">Buttons commit only when released inside their hit box. Press Tab or Shift+Tab to cycle keyboard focus across interactive controls with zero idle CPU usage.</label>
+                            <label class="title-3">Keyboard &amp; Pointer Behavior</label>
+                            <label class="dim-label wrap-text">Buttons activate only when released inside their bounds. Press Tab or Shift+Tab to move focus between controls.</label>
                         </box>
                     </box>
                 </scroll-view>
@@ -143,8 +143,8 @@
                             <label class="title-3">Title 3 — Inter SemiBold 15pt</label>
                             <label class="title-4">Title 4 — Section Heading 13pt</label>
                             <box class="separator"/>
-                            <label class="wrap-text">Body Regular 13pt — Linear-light grayscale antialiasing over Q16.16 Retina coordinates.</label>
-                            <label class="caption wrap-text">Caption 11pt — Secondary explanatory copy with 6pt and 12pt HIG rhythm.</label>
+                            <label class="wrap-text">Body Regular 13pt — Standard body text for interface copy.</label>
+                            <label class="caption wrap-text">Caption 11pt — Secondary labels and helper text.</label>
                             <box class="row spaced">
                                 <label class="accent-label">Aqua Accent Highlight</label>
                                 <label class="badge">GLYF</label>
@@ -162,15 +162,15 @@
                             <box class="row spaced">
                                 <vector src="icon.vex" width="64" height="64"/>
                                 <box class="tight grow-col">
-                                    <label class="title-3">Direct Bundle VEX v1 Artwork</label>
-                                    <label class="dim-label wrap-text">Rendered analytically from this bundle&apos;s own icon.vex using 12-bit IEC 61966-2-1 linear-light compositing.</label>
+                                    <label class="title-3">Vector Artwork</label>
+                                    <label class="dim-label wrap-text">Scalable VEX artwork rendered crisply at any display size.</label>
                                 </box>
                             </box>
                         </box>
 
                         <box id="card-cursors" class="card">
-                            <label class="title-3">Cursors &amp; Animated VEX</label>
-                            <label class="caption wrap-text">Hover any chip to preview live Retina VEX cursors with dynamic hotspots. Progress and Wait animate with 0% idle CPU when static.</label>
+                            <label class="title-3">Pointer Cursors</label>
+                            <label class="caption wrap-text">Hover any item to preview pointer cursors, including animated progress and wait indicators.</label>
                             <grid columns="4" gap="8">
                                 <box class="cursor-chip cur-default">
                                     <label class="caption">default</label>
@@ -212,7 +212,7 @@
                         </box>
 
                         <box id="card-icon-pack" class="card">
-                            <label class="title-3">System Icon Pack (icons.vpk)</label>
+                            <label class="title-3">System Icons</label>
                             <grid columns="4" gap="12">
                                 <box class="icon-tile">
                                     <icon name="applications-development" size="32"/>
@@ -240,11 +240,11 @@
                                 </box>
                                 <box class="icon-tile">
                                     <icon name="go-home-symbolic" size="24"/>
-                                    <label class="caption">Home Sym</label>
+                                    <label class="caption">Home</label>
                                 </box>
                                 <box class="icon-tile">
                                     <icon name="network-wired-symbolic" size="24"/>
-                                    <label class="caption">Network Sym</label>
+                                    <label class="caption">Network</label>
                                 </box>
                             </grid>
                         </box>
