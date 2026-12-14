@@ -49,6 +49,7 @@
     background: @sidebar-bg;
     border: 1pt @border-subtle;
     border-radius: 4pt;
+    inner-highlight: 1pt @entry-inset-shadow;
 }
 
 .code-well > label {
@@ -66,6 +67,11 @@
     shadow: 0pt 1pt 1pt @shadow-subtle;
 }
 
+.icon-tile:hover {
+    background: @tab-hover-bg;
+    border: 1pt @border-strong;
+}
+
 .cursor-chip {
     align: center;
     justify: center;
@@ -74,6 +80,11 @@
     border: 1pt @border-subtle;
     border-radius: 6pt;
     shadow: 0pt 1pt 1pt @shadow-subtle;
+}
+
+.cursor-chip:hover {
+    background: @tab-hover-bg;
+    border: 1pt @border-strong;
 }
 
 .cursor-chip.animated {
