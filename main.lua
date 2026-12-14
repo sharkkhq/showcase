@@ -367,15 +367,16 @@ local function open_showcase_note_window()
     local n = _showcase_note_count
     local uiml = '<window id="note_win" title="Showcase Note #' .. tostring(n) .. '" width="420" height="280" min-width="300" min-height="200">'
         .. '<header-bar title="Showcase Note #' .. tostring(n) .. '" />'
-        .. '<box class="col" style="padding: 16pt; gap: 10pt; flex-grow: 1;">'
-        .. '<label style="font-size: 14pt; font-weight: 600;">Same-Process Multi-Window #' .. tostring(n) .. '</label>'
-        .. '<label class="dim-label">This independent OS window runs inside Showcase.app with full move, resize, focus, clipboard, and global menu support.</label>'
+        .. '<overlay><box class="col note-body">'
+        .. '<label class="note-title">Same-Process Multi-Window #' .. tostring(n) .. '</label>'
+        .. '<label class="dim-label note-desc">This independent OS window runs inside Showcase.app with full move, resize, focus, clipboard, and global menu support.</label>'
         .. '<text-field id="note_input" placeholder="Try Edit -> Cut / Copy / Paste here..." />'
         .. '<label id="note_status" class="dim-label">Open windows in process: ' .. tostring(#app:windows() + 1) .. '</label>'
-        .. '</box><overlay /></window>'
+        .. '</box></overlay></window>'
     local w = app:new_window({
         title = "Showcase Note #" .. tostring(n),
         uiml = uiml,
+        css = ".note-body { padding: 16pt; gap: 10pt; grow: 1; } .note-title { font-size: 14pt; font-weight: bold; } .note-desc { text-overflow: wrap; }\n",
         width = 420,
         height = 280,
     })
