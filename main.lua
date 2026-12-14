@@ -225,11 +225,20 @@ local radio_labels = {
     ["rad-3"] = "Power saver"
 }
 
+local _showcase_live_toasts = true
+local _showcase_density = 1
+local _showcase_layout_guides = false
+local _pref_toasts = nil
+local _pref_density = nil
+local _pref_guides = nil
+
 function on_check_toggle(checked, id)
-    local state = "unchecked"
-    if checked then
-        state = "checked"
+    local on = (checked == true)
+    if id == "chk-c" then
+        _showcase_layout_guides = on
+        if _pref_guides then _pref_guides.value = on end
     end
+    local state = on and "checked" or "unchecked"
     record_event((check_labels[id] or id) .. ": " .. state)
 end
 
@@ -262,6 +271,9 @@ function on_text_submit(text)
 end
 
 function on_density_change(idx)
+    if idx == nil or idx < 0 or idx > 2 then idx = 1 end
+    _showcase_density = idx
+    if _pref_density then _pref_density.value = idx end
     local name = densities[idx + 1] or "Comfortable"
     ui_set_text("density-label", "Layout density: " .. name)
     record_event("Density: " .. name)
@@ -359,8 +371,81 @@ end
 
 -- ---- macOS Global Menu Bar & Same-Process Multi-Window Showcase ----
 
-local _showcase_live_toasts = true
 local _showcase_note_count = 0
+
+local function set_live_toasts(enabled)
+    _showcase_live_toasts = (enabled == true)
+    if _pref_toasts then _pref_toasts.value = _showcase_live_toasts end
+    if app and app.menu_set then
+        app:menu_set("demo.toasts", { checked = _showcase_live_toasts })
+    end
+end
+
+local function apply_density_from_prefs(idx)
+    if idx == nil or idx < 0 or idx > 2 then idx = 1 end
+    _showcase_density = idx
+    if _pref_density then _pref_density.value = idx end
+    local name = densities[idx + 1] or "Comfortable"
+    local mw = (app and app.window) and app:window(1) or nil
+    if mw then
+        mw:get("density-mode"):value(idx)
+        mw:get("density-label"):text("Layout density: " .. name)
+        interactions = interactions + 1
+        mw:get("status-event"):text("Density: " .. name)
+        mw:get("status-count"):text(tostring(interactions) .. " interactions")
+    else
+        on_density_change(idx)
+    end
+end
+
+local function apply_layout_guides_from_prefs(checked)
+    local on = (checked == true)
+    _showcase_layout_guides = on
+    if _pref_guides then _pref_guides.value = on end
+    local state = on and "checked" or "unchecked"
+    local mw = (app and app.window) and app:window(1) or nil
+    if mw then
+        mw:get("chk-c"):checked(on)
+        interactions = interactions + 1
+        mw:get("status-event"):text("Layout guides: " .. state)
+        mw:get("status-count"):text(tostring(interactions) .. " interactions")
+    else
+        ui_set_checked("chk-c", on)
+        record_event("Layout guides: " .. state)
+    end
+end
+
+local function jump_showcase_page(idx)
+    local page = pages[idx + 1]
+    if page == nil then return end
+    local mw = (app and app.window) and app:window(1) or nil
+    if mw then
+        for i = 1, #all_cards do
+            mw:get(all_cards[i]):remove_class("hidden")
+        end
+        mw:get("main-stack"):active(page)
+        mw:get("section-tabs"):value(idx)
+        for i = 1, 4 do
+            mw:get(nav_ids[i]):checked((i - 1) == idx)
+        end
+        interactions = interactions + 1
+        mw:get("status-event"):text("Page: " .. (section_names[idx + 1] or tostring(idx + 1)))
+        mw:get("status-count"):text(tostring(interactions) .. " interactions")
+    else
+        show_all_cards()
+        select_page(idx)
+        record_event("Page: " .. (section_names[idx + 1] or tostring(idx + 1)))
+    end
+end
+
+local function focus_showcase_search()
+    local mw = (app and app.window) and app:window(1) or nil
+    if mw then
+        mw:get("search-box"):focus()
+    else
+        ui_focus("search-box")
+    end
+end
 
 local function open_showcase_note_window()
     _showcase_note_count = _showcase_note_count + 1
@@ -386,41 +471,67 @@ local function open_showcase_note_window()
 end
 
 if app and app.menu then
+    _pref_toasts = {
+        section = "Behavior",
+        key = "live_toasts",
+        label = "Show Action Toasts",
+        description = "Display confirmation toasts when opening demo windows or running menu actions",
+        type = "switch",
+        value = _showcase_live_toasts,
+        on_change = function(v)
+            set_live_toasts(v)
+        end,
+    }
+    _pref_density = {
+        section = "Layout",
+        key = "density",
+        label = "Layout Density",
+        description = "Live-synced with the Inputs section density control",
+        type = "choice",
+        options = { "Compact", "Comfortable", "Spacious" },
+        value = _showcase_density,
+        on_change = function(idx)
+            apply_density_from_prefs(idx)
+        end,
+    }
+    _pref_guides = {
+        key = "layout_guides",
+        label = "Show Layout Guides",
+        description = "Live-synced with the Controls section layout guides checkbox",
+        type = "switch",
+        value = _showcase_layout_guides,
+        on_change = function(v)
+            apply_layout_guides_from_prefs(v)
+        end,
+    }
+
     app:menu({
         preferences = {
             title = "Showcase Preferences",
+            width = 480,
+            height = 380,
             items = {
-                {
-                    key = "live_toasts",
-                    label = "Show Action Toasts",
-                    description = "Display confirmation toasts when opening demo windows or running menu actions",
-                    type = "switch",
-                    value = true,
-                    on_change = function(v)
-                        _showcase_live_toasts = v
-                        app:menu_set("demo.toasts", { checked = v })
-                    end,
-                },
-                {
-                    key = "demo_slider",
-                    label = "Animation Cadence",
-                    description = "Adjust preview animation intensity",
-                    type = "slider",
-                    min = 0,
-                    max = 100,
-                    value = 75,
-                },
+                _pref_toasts,
+                _pref_density,
+                _pref_guides,
             },
         },
         help = {
             title = "Showcase Help",
             sections = {
-                { heading = "Multi-Window Support", body = "Use File -> New Window (Ctrl+N) or Demo -> Open Note Window to create independent OS windows inside the same Milotic process." },
-                { heading = "Global Menu Bar", body = "Use the top bar menus to open Preferences (Ctrl+,), run Edit Cut/Copy/Paste, or toggle live menu checkmarks." },
+                { heading = "Multi-Window Support", body = "Use File -> New Window (Ctrl+N) or Demo -> Open Note Window (Ctrl+Shift+N) to create independent OS windows inside the same Milotic process." },
+                { heading = "Global Menu Bar & Preferences", body = "Use the top bar menus to open Preferences (Ctrl+,), jump between widget sections (Ctrl+1..4), filter widgets (Ctrl+F), or toggle live menu checkmarks." },
             },
         },
         standard = {
             new_window = open_showcase_note_window,
+            edit = {
+                find = {
+                    label = "Find...",
+                    shortcut = "Ctrl+F",
+                    on_action = focus_showcase_search,
+                },
+            },
             view = {
                 refresh = function()
                     if _showcase_live_toasts then app:toast("Showcase refreshed") end
@@ -434,13 +545,38 @@ if app and app.menu then
                 items = {
                     { id = "note", label = "Open Note Window", shortcut = "Ctrl+Shift+N", on_action = open_showcase_note_window },
                     { separator = true },
+                    { id = "sec_controls", label = "Controls",      shortcut = "Ctrl+1", on_action = function() jump_showcase_page(0) end },
+                    { id = "sec_inputs",   label = "Inputs",        shortcut = "Ctrl+2", on_action = function() jump_showcase_page(1) end },
+                    { id = "sec_layout",   label = "Layout & Type", shortcut = "Ctrl+3", on_action = function() jump_showcase_page(2) end },
+                    { id = "sec_icons",    label = "Icons & VEX",   shortcut = "Ctrl+4", on_action = function() jump_showcase_page(3) end },
+                    { separator = true },
                     {
                         id = "toasts",
                         label = "Show Action Toasts",
                         checked = true,
                         on_action = function()
-                            _showcase_live_toasts = not _showcase_live_toasts
-                            app:menu_set("demo.toasts", { checked = _showcase_live_toasts })
+                            set_live_toasts(not _showcase_live_toasts)
+                        end,
+                    },
+                    {
+                        id = "reset_counter",
+                        label = "Reset Interaction Counter",
+                        destructive = true,
+                        on_action = function()
+                            local mw = (app and app.window) and app:window(1) or nil
+                            if mw then
+                                mw:dialog({
+                                    title = "Reset Showcase Counter?",
+                                    body = "This will reset the interaction counter back to zero.",
+                                    icon = "dialog-warning-symbolic",
+                                    cancel_label = "Cancel",
+                                    confirm_label = "Reset Counter",
+                                    destructive = true,
+                                    on_confirm = "on_dialog_confirmed",
+                                })
+                            else
+                                on_demo_dialog()
+                            end
                         end,
                     },
                 },
