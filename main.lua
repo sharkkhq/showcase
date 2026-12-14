@@ -356,3 +356,94 @@ function on_clipboard_data(text)
         ui_show_toast("Pasted: " .. tostring(text))
     end
 end
+
+-- ---- macOS Global Menu Bar & Same-Process Multi-Window Showcase ----
+
+local _showcase_live_toasts = true
+local _showcase_note_count = 0
+
+local function open_showcase_note_window()
+    _showcase_note_count = _showcase_note_count + 1
+    local n = _showcase_note_count
+    local uiml = '<window id="note_win" title="Showcase Note #' .. tostring(n) .. '" width="420" height="280" min-width="300" min-height="200">'
+        .. '<header-bar title="Showcase Note #' .. tostring(n) .. '" />'
+        .. '<box class="col" style="padding: 16pt; gap: 10pt; flex-grow: 1;">'
+        .. '<label style="font-size: 14pt; font-weight: 600;">Same-Process Multi-Window #' .. tostring(n) .. '</label>'
+        .. '<label class="dim-label">This independent OS window runs inside Showcase.app with full move, resize, focus, clipboard, and global menu support.</label>'
+        .. '<text-field id="note_input" placeholder="Try Edit -> Cut / Copy / Paste here..." />'
+        .. '<label id="note_status" class="dim-label">Open windows in process: ' .. tostring(#app:windows() + 1) .. '</label>'
+        .. '</box><overlay /></window>'
+    local w = app:new_window({
+        title = "Showcase Note #" .. tostring(n),
+        uiml = uiml,
+        width = 420,
+        height = 280,
+    })
+    if w and _showcase_live_toasts then
+        w:toast("Opened Note #" .. tostring(n))
+    end
+end
+
+if app and app.menu then
+    app:menu({
+        preferences = {
+            title = "Showcase Preferences",
+            items = {
+                {
+                    key = "live_toasts",
+                    label = "Show Action Toasts",
+                    description = "Display confirmation toasts when opening demo windows or running menu actions",
+                    type = "switch",
+                    value = true,
+                    on_change = function(v)
+                        _showcase_live_toasts = v
+                        app:menu_set("demo.toasts", { checked = v })
+                    end,
+                },
+                {
+                    key = "demo_slider",
+                    label = "Animation Cadence",
+                    description = "Adjust preview animation intensity",
+                    type = "slider",
+                    min = 0,
+                    max = 100,
+                    value = 75,
+                },
+            },
+        },
+        help = {
+            title = "Showcase Help",
+            sections = {
+                { heading = "Multi-Window Support", body = "Use File -> New Window (Ctrl+N) or Demo -> Open Note Window to create independent OS windows inside the same Milotic process." },
+                { heading = "Global Menu Bar", body = "Use the top bar menus to open Preferences (Ctrl+,), run Edit Cut/Copy/Paste, or toggle live menu checkmarks." },
+            },
+        },
+        standard = {
+            new_window = open_showcase_note_window,
+            view = {
+                refresh = function()
+                    if _showcase_live_toasts then app:toast("Showcase refreshed") end
+                end,
+            },
+        },
+        menus = {
+            {
+                id = "demo",
+                title = "Demo",
+                items = {
+                    { id = "note", label = "Open Note Window", shortcut = "Ctrl+Shift+N", on_action = open_showcase_note_window },
+                    { separator = true },
+                    {
+                        id = "toasts",
+                        label = "Show Action Toasts",
+                        checked = true,
+                        on_action = function()
+                            _showcase_live_toasts = not _showcase_live_toasts
+                            app:menu_set("demo.toasts", { checked = _showcase_live_toasts })
+                        end,
+                    },
+                },
+            },
+        },
+    })
+end
