@@ -35,7 +35,7 @@ local card_catalog = {
     { id = "card-toggles",     page = 0, keywords = "switch toggle toggles checkbox check radio selection retina disabled" },
     { id = "card-range",       page = 0, keywords = "slider range progress indeterminate spin spinner toast popover feedback" },
     { id = "card-dialogs",     page = 0, keywords = "dialog dialogs menu menus context chooser file clipboard copy paste" },
-    { id = "card-materials",   page = 0, keywords = "material surface view well backdrop blur glass frosted translucent window" },
+    { id = "card-materials",   page = 0, keywords = "material surface view well backdrop filter blur saturate glass frosted translucent window" },
     { id = "card-text-inputs", page = 1, keywords = "text entry entries field search validation mode segmented density compact spacious" },
     { id = "card-navigation",  page = 1, keywords = "tab tabs tabbar list listbox selectable row navigation overview details activity" },
     { id = "card-feedback",    page = 1, keywords = "infobar info success warning error badge badges keycap shortcut keyboard" },
@@ -461,24 +461,27 @@ function on_open_glass_window()
         ui_show_toast("Multi-window preview unavailable")
         return
     end
-    local uiml = '<window id="glass_win" title="Frosted Glass Preview" width="420" height="250" min-width="300" min-height="190">'
+    local uiml = '<window id="glass_win" title="Frosted Glass Preview" width="440" height="270" min-width="300" min-height="200">'
         .. '<header-bar title="Frosted Glass Preview" />'
         .. '<overlay><box class="col glass-body">'
-        .. '<label class="glass-title">Opt-In Window Translucency</label>'
-        .. '<label class="glass-copy">This secondary window opts into backdrop-blur: 14pt while Showcase keeps the default matte system chrome.</label>'
-        .. '<box class="row tight"><label class="badge">backdrop-blur: 14pt</label><label class="badge success">Linear Light</label></box>'
+        .. '<box class="col glass glass-card">'
+        .. '<label class="glass-title">Opt-In Flat Vibrant Glass</label>'
+        .. '<label class="glass-copy">This secondary window opts into backdrop-filter: blur(14pt) saturate(160%) with a flat .glass card while Showcase keeps default matte chrome.</label>'
+        .. '<box class="row tight"><label class="badge">blur(14pt) saturate(160%)</label><label class="badge success">Flat .glass</label></box>'
+        .. '</box>'
         .. '</box></overlay></window>'
-    local css = "window { backdrop-blur: 14pt; background: rgba(24, 26, 34, 0.56); }\n"
-        .. "header-bar { background: rgba(30, 32, 40, 0.52); color: #FFFFFF; }\n"
-        .. ".glass-body { padding: 18pt; gap: 10pt; grow: 1; }\n"
-        .. ".glass-title { font-size: 15pt; font-weight: semibold; color: #FFFFFF; }\n"
-        .. ".glass-copy { font-size: 13pt; color: rgba(255, 255, 255, 0.86); text-overflow: wrap; }\n"
+    local css = "window { backdrop-filter: blur(14pt) saturate(160%); background: @glass-bg; }\n"
+        .. "header-bar { background: @glass-bg; color: @text-primary; border-bottom: 1pt @glass-border; }\n"
+        .. ".glass-body { padding: 16pt; gap: 10pt; grow: 1; }\n"
+        .. ".glass-card { padding: 14pt; gap: 8pt; }\n"
+        .. ".glass-title { font-size: 15pt; font-weight: semibold; color: @text-primary; }\n"
+        .. ".glass-copy { font-size: 13pt; color: @text-secondary; text-overflow: wrap; }\n"
     local w = app:new_window({
         title = "Frosted Glass Preview",
         uiml = uiml,
         css = css,
-        width = 420,
-        height = 250,
+        width = 440,
+        height = 270,
     })
     if w and _showcase_live_toasts then
         w:toast("Opt-in frosted glass window opened")

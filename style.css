@@ -54,10 +54,11 @@
 }
 
 .blur-demo-glass {
-    backdrop-blur: 10pt;
-    background: rgba(20, 22, 28, 0.42);
-    border: 1pt rgba(255, 255, 255, 0.34);
-    border-radius: 8pt;
+    backdrop-filter: blur(10pt) saturate(160%);
+    background: @glass-bg;
+    border: 1pt @glass-border;
+    inner-highlight: 1pt @glass-highlight;
+    border-radius: 6pt;
     padding: 10pt 16pt;
     gap: 2pt;
     align: center;
@@ -66,12 +67,12 @@
 .blur-demo-title {
     font-size: 13pt;
     font-weight: semibold;
-    color: #FFFFFF;
+    color: @text-primary;
 }
 
 .blur-demo-subtitle {
     font-size: 11pt;
-    color: rgba(255, 255, 255, 0.86);
+    color: @text-secondary;
 }
 
 .code-well {

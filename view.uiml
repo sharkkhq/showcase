@@ -129,8 +129,8 @@
                         </box>
 
                         <box id="card-materials" class="card">
-                            <label class="title-3">Surfaces &amp; Opt-In Backdrop Blur</label>
-                            <label class="caption wrap-text">Default app chrome is opaque matte aluminum (Light) or tactile charcoal (Dark). Frosted glass is strictly opt-in.</label>
+                            <label class="title-3">Surfaces &amp; Flat Vibrant Glass</label>
+                            <label class="caption wrap-text">Default app chrome is opaque matte aluminum (Light) or tactile charcoal (Dark). Flat vibrant glass (.glass) is strictly opt-in.</label>
                             <grid columns="2" gap="12">
                                 <box class="view material-swatch">
                                     <label class="title-4">.view Surface</label>
@@ -143,8 +143,8 @@
                             </grid>
                             <box class="blur-demo-stage">
                                 <box id="blur-demo-glass" class="blur-demo-glass">
-                                    <label class="blur-demo-title">Opt-In backdrop-blur: 10pt</label>
-                                    <label class="blur-demo-subtitle">Linear-light Gaussian frosted glass over @accent-500 → @accent-700</label>
+                                    <label class="blur-demo-title">Opt-In backdrop-filter: blur(10pt) saturate(160%)</label>
+                                    <label class="blur-demo-subtitle">Flat vibrant optical glass (@glass-bg) over @accent-500 → @accent-700</label>
                                 </box>
                             </box>
                             <box class="row spaced between wrap-row">
