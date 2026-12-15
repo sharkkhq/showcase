@@ -1,5 +1,5 @@
-<window title="Milotic Showcase" width="880" height="580" min-width="640" min-height="420">
-    <header-bar>
+<window id="showcase-window" title="Milotic Showcase" width="880" height="580" min-width="640" min-height="420">
+    <header-bar id="showcase-hdr">
         <search-field id="search-box" slot="start" placeholder="Filter widgets..." on-input="on_search"/>
         <mode-buttons id="section-tabs" slot="center" items="Controls|Inputs|Layout|Icons" selected="0" on-change="on_tab_change"/>
         <button id="btn-toast-hdr" slot="end" class="suggested" on-click="on_show_toast">Show Toast</button>
@@ -7,7 +7,7 @@
 
     <overlay>
         <split-pane position="210">
-            <box class="sidebar">
+            <box id="showcase-sidebar" class="sidebar">
                 <label class="sidebar-heading">Widget Categories</label>
                 <list-box id="nav-list">
                     <box id="nav-controls" checked="true" on-click="on_nav_controls">
@@ -27,7 +27,7 @@
                         <label>Icons &amp; VEX</label>
                     </box>
                 </list-box>
-                <box class="status-card">
+                <box id="showcase-status-card" class="status-card">
                     <label class="caption">LAST EVENT</label>
                     <label id="status-event" class="accent-label">Ready</label>
                     <label id="status-count" class="caption">0 interactions</label>
@@ -37,6 +37,16 @@
             <stack id="main-stack" active="page-controls">
                 <scroll-view id="page-controls">
                     <box class="content-area">
+                        <box id="card-backdrop-blur" class="card">
+                            <label class="title-3">CSS Backdrop Blur</label>
+                            <box class="blur-demo-stage">
+                                <box id="blur-demo-glass" class="blur-demo-glass">
+                                    <label class="blur-demo-title">backdrop-blur: 10pt</label>
+                                    <label class="blur-demo-subtitle">Window background uses backdrop-blur: 14pt</label>
+                                </box>
+                            </box>
+                        </box>
+
                         <box id="card-buttons" class="card">
                             <label class="title-3">Buttons &amp; Linked Groups</label>
                             <box class="row spaced wrap-row">

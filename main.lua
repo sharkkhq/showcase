@@ -7,6 +7,7 @@ local section_names = { "Controls", "Inputs", "Layout", "Icons" }
 local densities = { "Compact", "Comfortable", "Spacious" }
 
 local all_cards = {
+    "card-backdrop-blur",
     "card-buttons",
     "card-toggles",
     "card-range",
@@ -27,6 +28,7 @@ local section_keywords = {
 }
 
 local card_catalog = {
+    { id = "card-backdrop-blur", page = 0, keywords = "backdrop blur glass frosted translucent css window" },
     { id = "card-buttons",     page = 0, keywords = "button buttons flat suggested destructive disabled linked align save" },
     { id = "card-toggles",     page = 0, keywords = "switch toggle toggles checkbox check radio selection dark retina" },
     { id = "card-range",       page = 0, keywords = "slider range progress spin spinner toast feedback" },
@@ -583,4 +585,43 @@ if app and app.menu then
             },
         },
     })
+end
+
+local glass_targets = {
+    "showcase-window",
+    "showcase-hdr",
+    "showcase-sidebar",
+    "showcase-status-card",
+    "blur-demo-glass",
+}
+
+local function sync_glass_theme(theme)
+    local is_dark = (theme == 1 or theme == "dark")
+    for i = 1, #glass_targets do
+        if is_dark then
+            ui_add_class(glass_targets[i], "glass-dark")
+        else
+            ui_remove_class(glass_targets[i], "glass-dark")
+        end
+    end
+    for i = 1, #all_cards do
+        if is_dark then
+            ui_add_class(all_cards[i], "glass-dark")
+        else
+            ui_remove_class(all_cards[i], "glass-dark")
+        end
+    end
+end
+
+function on_appearance_changed(theme, accent, scale)
+    if theme ~= nil then
+        sync_glass_theme(theme)
+    end
+end
+
+if ui_sys_info ~= nil then
+    local info = ui_sys_info()
+    if info ~= nil and info.theme ~= nil then
+        sync_glass_theme(info.theme)
+    end
 end

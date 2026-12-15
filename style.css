@@ -1,5 +1,88 @@
 /* Showcase.app local style overlay (inherits system.css from milotic.exe) */
 
+window {
+    backdrop-blur: 14pt;
+    background: rgba(235, 236, 240, 0.66);
+}
+
+window.glass-dark {
+    background: rgba(30, 32, 38, 0.66);
+}
+
+header-bar {
+    background: rgba(240, 241, 245, 0.58);
+}
+
+header-bar:backdrop {
+    background: rgba(232, 234, 238, 0.48);
+}
+
+window.glass-dark > header-bar {
+    background: rgba(36, 38, 46, 0.58);
+}
+
+window.glass-dark > header-bar:backdrop {
+    background: rgba(30, 32, 38, 0.48);
+}
+
+.sidebar {
+    background: rgba(236, 238, 243, 0.44);
+}
+
+#showcase-sidebar.glass-dark {
+    background: rgba(26, 28, 34, 0.44);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.62);
+}
+
+.card.glass-dark {
+    background: rgba(42, 45, 54, 0.62);
+}
+
+.blur-demo-stage {
+    background: linear-gradient(horizontal, #3689E6, #D48E15);
+    border-radius: 6pt;
+    padding: 14pt;
+    align: center;
+    justify: center;
+}
+
+.blur-demo-glass {
+    backdrop-blur: 10pt;
+    background: rgba(255, 255, 255, 0.34);
+    border: 1pt rgba(255, 255, 255, 0.55);
+    border-radius: 8pt;
+    padding: 10pt 16pt;
+    gap: 2pt;
+    align: center;
+}
+
+.blur-demo-glass.glass-dark {
+    background: rgba(24, 26, 32, 0.42);
+    border: 1pt rgba(255, 255, 255, 0.28);
+}
+
+.blur-demo-title {
+    font-size: 13pt;
+    font-weight: semibold;
+    color: #1A1D24;
+}
+
+.blur-demo-subtitle {
+    font-size: 11pt;
+    color: rgba(26, 29, 36, 0.82);
+}
+
+.blur-demo-glass.glass-dark > .blur-demo-title {
+    color: #FFFFFF;
+}
+
+.blur-demo-glass.glass-dark > .blur-demo-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+}
+
 #search-box {
     width: 130pt;
     min-width: 110pt;
@@ -17,11 +100,15 @@
     margin: 12pt 6pt 6pt 6pt;
     padding: 10pt;
     gap: 4pt;
-    background: @view-bg;
+    background: rgba(255, 255, 255, 0.56);
     border: 1pt @border-subtle;
     border-radius: 6pt;
     inner-highlight: 1pt @inner-highlight;
     shadow: 0pt 1pt 2pt @shadow-subtle;
+}
+
+.status-card.glass-dark {
+    background: rgba(42, 45, 54, 0.56);
 }
 
 .between {
