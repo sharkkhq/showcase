@@ -57,8 +57,6 @@
 .blur-demo-glass {
     backdrop-filter: blur(22pt) saturate(190%);
     background: @glass-bg;
-    border: 1pt @glass-border;
-    inner-highlight: 1pt @glass-highlight;
     border-radius: 6pt;
     padding: 10pt 16pt;
     gap: 2pt;
