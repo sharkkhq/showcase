@@ -1,19 +1,22 @@
 -- Showcase.app controller (Kahlua Lua 5.5)
 
 local interactions = 0
+local current_page = 0
 local pages = { "page-controls", "page-inputs", "page-typography", "page-icons" }
 local nav_ids = { "nav-controls", "nav-inputs", "nav-typography", "nav-icons" }
 local section_names = { "Controls", "Inputs", "Layout", "Icons" }
 local densities = { "Compact", "Comfortable", "Spacious" }
 
 local all_cards = {
-    "card-backdrop-blur",
     "card-buttons",
     "card-toggles",
     "card-range",
     "card-dialogs",
+    "card-materials",
     "card-text-inputs",
-    "card-hig",
+    "card-navigation",
+    "card-feedback",
+    "card-placeholder",
     "card-typography",
     "card-vector",
     "card-cursors",
@@ -22,20 +25,22 @@ local all_cards = {
 
 local section_keywords = {
     { page = 0, keywords = "controls widget widgets" },
-    { page = 1, keywords = "inputs input" },
+    { page = 1, keywords = "inputs input navigation feedback" },
     { page = 2, keywords = "layout typography type" },
     { page = 3, keywords = "icons icon" }
 }
 
 local card_catalog = {
-    { id = "card-backdrop-blur", page = 0, keywords = "backdrop blur glass frosted translucent css window" },
-    { id = "card-buttons",     page = 0, keywords = "button buttons flat suggested destructive disabled linked align save" },
-    { id = "card-toggles",     page = 0, keywords = "switch toggle toggles checkbox check radio selection dark retina" },
-    { id = "card-range",       page = 0, keywords = "slider range progress spin spinner toast feedback" },
-    { id = "card-dialogs",     page = 0, keywords = "dialog dialogs menu menus context chooser file clipboard copy paste granite" },
-    { id = "card-text-inputs", page = 1, keywords = "text entry entries field search mode segmented density compact spacious" },
-    { id = "card-hig",         page = 1, keywords = "hig pantheon apple ergonomics focus tab keyboard" },
-    { id = "card-typography",  page = 2, keywords = "font inter mono monospace title caption badge code glyf accent heading body" },
+    { id = "card-buttons",     page = 0, keywords = "button buttons flat suggested destructive disabled linked align save back icon-btn" },
+    { id = "card-toggles",     page = 0, keywords = "switch toggle toggles checkbox check radio selection retina disabled" },
+    { id = "card-range",       page = 0, keywords = "slider range progress indeterminate spin spinner toast popover feedback" },
+    { id = "card-dialogs",     page = 0, keywords = "dialog dialogs menu menus context chooser file clipboard copy paste" },
+    { id = "card-materials",   page = 0, keywords = "material surface view well backdrop blur glass frosted translucent window" },
+    { id = "card-text-inputs", page = 1, keywords = "text entry entries field search validation mode segmented density compact spacious" },
+    { id = "card-navigation",  page = 1, keywords = "tab tabs tabbar list listbox selectable row navigation overview details activity" },
+    { id = "card-feedback",    page = 1, keywords = "infobar info success warning error badge badges keycap shortcut keyboard" },
+    { id = "card-placeholder", page = 1, keywords = "placeholder empty state blank zero" },
+    { id = "card-typography",  page = 2, keywords = "font inter mono monospace title caption badge code glyf accent heading body hig spacing" },
     { id = "card-vector",      page = 3, keywords = "vex vector artwork linear svg" },
     { id = "card-cursors",     page = 3, keywords = "cursor cursors animated progress wait pointer text grab grabbing crosshair zoom help not-allowed" },
     { id = "card-icon-pack",   page = 3, keywords = "pack vpk symbolic grid folder terminal files settings network" }
@@ -77,11 +82,24 @@ local function select_page(idx)
     if page == nil then
         return
     end
+    current_page = idx
     ui_set_active("main-stack", page)
     ui_set_value("section-tabs", idx)
     for i = 1, 4 do
         ui_set_checked(nav_ids[i], (i - 1) == idx)
     end
+end
+
+function on_back_demo()
+    show_all_cards()
+    local prev = (current_page + 3) % 4
+    select_page(prev)
+    record_event("Back -> " .. (section_names[prev + 1] or tostring(prev + 1)))
+end
+
+function on_back_card()
+    record_event("Back button specimen")
+    ui_show_toast("Navigated back to Settings")
 end
 
 function on_tab_change(idx)
@@ -135,7 +153,6 @@ function on_search(text)
 
     -- 2. Widget/card keyword match filters matching cards and jumps to first matching section
     local first_page = nil
-    local match_count = 0
     for i = 1, #card_catalog do
         local c = card_catalog[i]
         if string.find(c.keywords, q, 1, true) ~= nil then
@@ -143,7 +160,6 @@ function on_search(text)
             if first_page == nil then
                 first_page = c.page
             end
-            match_count = match_count + 1
         else
             ui_add_class(c.id, "hidden")
         end
@@ -185,32 +201,46 @@ function on_btn_destructive()
     ui_show_toast("Destructive action requires confirmation")
 end
 
+function on_btn_icon_only()
+    record_event("Icon-only button")
+    ui_show_toast("Starred specimen")
+end
+
 function on_btn_save()
     record_event("Saved copy")
     ui_show_toast("Copy saved cleanly")
 end
 
+local function set_align(which)
+    ui_set_checked("btn-align-left", which == "Left")
+    ui_set_checked("btn-align-center", which == "Center")
+    ui_set_checked("btn-align-right", which == "Right")
+    ui_set_text("align-status", "Aligned: " .. which)
+    record_event("Align " .. which)
+end
+
 function on_align_left()
-    ui_set_text("align-status", "Aligned: Left")
-    record_event("Align Left")
+    set_align("Left")
 end
 
 function on_align_center()
-    ui_set_text("align-status", "Aligned: Center")
-    record_event("Align Center")
+    set_align("Center")
 end
 
 function on_align_right()
-    ui_set_text("align-status", "Aligned: Right")
-    record_event("Align Right")
+    set_align("Right")
 end
 
 function on_switch_toggle(checked)
     if checked then
         ui_set_text("switch-status", "ON")
+        ui_remove_class("switch-status", "neutral")
+        ui_add_class("switch-status", "success")
         record_event("Switch ON")
     else
         ui_set_text("switch-status", "OFF")
+        ui_remove_class("switch-status", "success")
+        ui_add_class("switch-status", "neutral")
         record_event("Switch OFF")
     end
 end
@@ -258,6 +288,23 @@ function on_spin_change(val)
     record_event("Spin " .. tostring(val))
 end
 
+function on_demo_popover()
+    if ui_is_popover_open ~= nil and ui_is_popover_open() then
+        ui_hide_popover()
+        record_event("Closed Popover")
+    else
+        ui_show_popover("demo-popover", "btn-popover-demo", { placement = "top-end", offset = { 0, 6 } })
+        record_event("Opened Popover")
+    end
+end
+
+function on_close_popover()
+    if ui_hide_popover ~= nil then
+        ui_hide_popover()
+    end
+    record_event("Dismissed Popover")
+end
+
 function on_text_input(text)
     if text == "" then
         ui_set_text("text-echo", "Live value: (empty)")
@@ -279,6 +326,43 @@ function on_density_change(idx)
     local name = densities[idx + 1] or "Comfortable"
     ui_set_text("density-label", "Layout density: " .. name)
     record_event("Density: " .. name)
+end
+
+local function select_demo_tab(active_id, label)
+    local tabs = { "tab-overview", "tab-details", "tab-activity" }
+    for i = 1, #tabs do
+        if tabs[i] == active_id then
+            ui_add_class(tabs[i], "active")
+        else
+            ui_remove_class(tabs[i], "active")
+        end
+    end
+    ui_set_text("tab-bar-status", "Active tab: " .. label)
+    record_event("TabBar: " .. label)
+end
+
+function on_tab_overview()
+    select_demo_tab("tab-overview", "Overview")
+end
+
+function on_tab_details()
+    select_demo_tab("tab-details", "Details")
+end
+
+function on_tab_activity()
+    select_demo_tab("tab-activity", "Activity")
+end
+
+function on_list_item_1()
+    ui_set_checked("list-item-1", true)
+    ui_set_checked("list-item-2", false)
+    record_event("List: Selected row")
+end
+
+function on_list_item_2()
+    ui_set_checked("list-item-1", false)
+    ui_set_checked("list-item-2", true)
+    record_event("List: Standard row")
 end
 
 function on_demo_menu(nid, x, y)
@@ -371,6 +455,36 @@ function on_clipboard_data(text)
     end
 end
 
+function on_open_glass_window()
+    record_event("Opened Glass Window")
+    if not (app and app.new_window) then
+        ui_show_toast("Multi-window preview unavailable")
+        return
+    end
+    local uiml = '<window id="glass_win" title="Frosted Glass Preview" width="420" height="250" min-width="300" min-height="190">'
+        .. '<header-bar title="Frosted Glass Preview" />'
+        .. '<overlay><box class="col glass-body">'
+        .. '<label class="glass-title">Opt-In Window Translucency</label>'
+        .. '<label class="glass-copy">This secondary window opts into backdrop-blur: 14pt while Showcase keeps the default matte system chrome.</label>'
+        .. '<box class="row tight"><label class="badge">backdrop-blur: 14pt</label><label class="badge success">Linear Light</label></box>'
+        .. '</box></overlay></window>'
+    local css = "window { backdrop-blur: 14pt; background: rgba(24, 26, 34, 0.56); }\n"
+        .. "header-bar { background: rgba(30, 32, 40, 0.52); color: #FFFFFF; }\n"
+        .. ".glass-body { padding: 18pt; gap: 10pt; grow: 1; }\n"
+        .. ".glass-title { font-size: 15pt; font-weight: semibold; color: #FFFFFF; }\n"
+        .. ".glass-copy { font-size: 13pt; color: rgba(255, 255, 255, 0.86); text-overflow: wrap; }\n"
+    local w = app:new_window({
+        title = "Frosted Glass Preview",
+        uiml = uiml,
+        css = css,
+        width = 420,
+        height = 250,
+    })
+    if w and _showcase_live_toasts then
+        w:toast("Opt-in frosted glass window opened")
+    end
+end
+
 -- ---- macOS Global Menu Bar & Same-Process Multi-Window Showcase ----
 
 local _showcase_note_count = 0
@@ -420,6 +534,7 @@ end
 local function jump_showcase_page(idx)
     local page = pages[idx + 1]
     if page == nil then return end
+    current_page = idx
     local mw = (app and app.window) and app:window(1) or nil
     if mw then
         for i = 1, #all_cards do
@@ -455,15 +570,15 @@ local function open_showcase_note_window()
     local uiml = '<window id="note_win" title="Showcase Note #' .. tostring(n) .. '" width="420" height="280" min-width="300" min-height="200">'
         .. '<header-bar title="Showcase Note #' .. tostring(n) .. '" />'
         .. '<overlay><box class="col note-body">'
-        .. '<label class="note-title">Same-Process Multi-Window #' .. tostring(n) .. '</label>'
-        .. '<label class="dim-label note-desc">This independent OS window runs inside Showcase.app with full move, resize, focus, clipboard, and global menu support.</label>'
+        .. '<label class="title-3">Same-Process Multi-Window #' .. tostring(n) .. '</label>'
+        .. '<label class="dim-label wrap-text">This independent OS window runs inside Showcase.app with full move, resize, focus, clipboard, and global menu support.</label>'
         .. '<text-field id="note_input" placeholder="Try Edit -> Cut / Copy / Paste here..." />'
         .. '<label id="note_status" class="dim-label">Open windows in process: ' .. tostring(#app:windows() + 1) .. '</label>'
         .. '</box></overlay></window>'
     local w = app:new_window({
         title = "Showcase Note #" .. tostring(n),
         uiml = uiml,
-        css = ".note-body { padding: 16pt; gap: 10pt; grow: 1; } .note-title { font-size: 14pt; font-weight: bold; } .note-desc { text-overflow: wrap; }\n",
+        css = ".note-body { padding: 16pt; gap: 10pt; grow: 1; }\n",
         width = 420,
         height = 280,
     })
@@ -546,6 +661,7 @@ if app and app.menu then
                 title = "Demo",
                 items = {
                     { id = "note", label = "Open Note Window", shortcut = "Ctrl+Shift+N", on_action = open_showcase_note_window },
+                    { id = "glass", label = "Preview Glass Window", on_action = on_open_glass_window },
                     { separator = true },
                     { id = "sec_controls", label = "Controls",      shortcut = "Ctrl+1", on_action = function() jump_showcase_page(0) end },
                     { id = "sec_inputs",   label = "Inputs",        shortcut = "Ctrl+2", on_action = function() jump_showcase_page(1) end },
@@ -585,43 +701,4 @@ if app and app.menu then
             },
         },
     })
-end
-
-local glass_targets = {
-    "showcase-window",
-    "showcase-hdr",
-    "showcase-sidebar",
-    "showcase-status-card",
-    "blur-demo-glass",
-}
-
-local function sync_glass_theme(theme)
-    local is_dark = (theme == 1 or theme == "dark")
-    for i = 1, #glass_targets do
-        if is_dark then
-            ui_add_class(glass_targets[i], "glass-dark")
-        else
-            ui_remove_class(glass_targets[i], "glass-dark")
-        end
-    end
-    for i = 1, #all_cards do
-        if is_dark then
-            ui_add_class(all_cards[i], "glass-dark")
-        else
-            ui_remove_class(all_cards[i], "glass-dark")
-        end
-    end
-end
-
-function on_appearance_changed(theme, accent, scale)
-    if theme ~= nil then
-        sync_glass_theme(theme)
-    end
-end
-
-if ui_sys_info ~= nil then
-    local info = ui_sys_info()
-    if info ~= nil and info.theme ~= nil then
-        sync_glass_theme(info.theme)
-    end
 end

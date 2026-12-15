@@ -1,8 +1,10 @@
 <window id="showcase-window" title="Milotic Showcase" width="880" height="580" min-width="640" min-height="420">
     <header-bar id="showcase-hdr">
+        <back-button id="btn-back-demo" slot="start" tooltip="Navigate to previous section" on-click="on_back_demo">Back</back-button>
         <search-field id="search-box" slot="start" placeholder="Filter widgets..." on-input="on_search"/>
         <mode-buttons id="section-tabs" slot="center" items="Controls|Inputs|Layout|Icons" selected="0" on-change="on_tab_change"/>
-        <button id="btn-toast-hdr" slot="end" class="suggested" on-click="on_show_toast">Show Toast</button>
+        <button id="btn-hdr-flat" slot="end" class="flat icon-btn" icon="open-menu-symbolic" tooltip="Open menu" on-click="on_demo_menu"/>
+        <button id="btn-toast-hdr" slot="end" class="suggested" tooltip="Show floating toast" on-click="on_show_toast">Show Toast</button>
     </header-bar>
 
     <overlay>
@@ -27,7 +29,7 @@
                         <label>Icons &amp; VEX</label>
                     </box>
                 </list-box>
-                <box id="showcase-status-card" class="status-card">
+                <box id="showcase-status-card" class="card">
                     <label class="caption">LAST EVENT</label>
                     <label id="status-event" class="accent-label">Ready</label>
                     <label id="status-count" class="caption">0 interactions</label>
@@ -37,32 +39,24 @@
             <stack id="main-stack" active="page-controls">
                 <scroll-view id="page-controls">
                     <box class="content-area">
-                        <box id="card-backdrop-blur" class="card">
-                            <label class="title-3">CSS Backdrop Blur</label>
-                            <box class="blur-demo-stage">
-                                <box id="blur-demo-glass" class="blur-demo-glass">
-                                    <label class="blur-demo-title">backdrop-blur: 10pt</label>
-                                    <label class="blur-demo-subtitle">Window background uses backdrop-blur: 14pt</label>
-                                </box>
-                            </box>
-                        </box>
-
                         <box id="card-buttons" class="card">
-                            <label class="title-3">Buttons &amp; Linked Groups</label>
+                            <label class="title-3">Buttons, Icon Tools &amp; Linked Groups</label>
                             <box class="row spaced wrap-row">
                                 <button id="btn-standard" on-click="on_btn_standard">Standard</button>
-                                <button id="btn-flat" class="flat" on-click="on_btn_flat">Flat Tool</button>
+                                <button id="btn-flat" class="flat" on-click="on_btn_flat">Flat</button>
                                 <button id="btn-suggested" class="suggested" on-click="on_btn_suggested">Suggested</button>
                                 <button id="btn-destructive" class="destructive" on-click="on_btn_destructive">Destructive</button>
                                 <button id="btn-disabled" disabled="true">Disabled</button>
+                                <button id="btn-icon-only" class="icon-btn" icon="starred-symbolic" tooltip="Icon-only tool button" on-click="on_btn_icon_only"/>
                             </box>
-                            <box class="row spaced">
+                            <box class="row spaced wrap-row">
                                 <button id="btn-icon-save" icon="document-save-symbolic" on-click="on_btn_save">Save Copy</button>
                                 <box class="linked">
-                                    <button id="btn-align-left" on-click="on_align_left">Left</button>
+                                    <button id="btn-align-left" checked="true" on-click="on_align_left">Left</button>
                                     <button id="btn-align-center" on-click="on_align_center">Center</button>
                                     <button id="btn-align-right" on-click="on_align_right">Right</button>
                                 </box>
+                                <back-button id="btn-back-card" tooltip="Pointed back-navigation control" on-click="on_back_card">Settings</back-button>
                                 <label id="align-status" class="caption">Aligned: Left</label>
                             </box>
                         </box>
@@ -70,11 +64,15 @@
                         <box id="card-toggles" class="card">
                             <label class="title-3">Toggles &amp; Selection</label>
                             <box class="row spaced between">
-                                <label>Automatic dark style preview</label>
+                                <label>Live notifications</label>
                                 <box class="row tight">
-                                    <label id="switch-status" class="badge">ON</label>
+                                    <label id="switch-status" class="badge success">ON</label>
                                     <switch id="demo-switch" checked="true" on-toggle="on_switch_toggle"/>
                                 </box>
+                            </box>
+                            <box class="row spaced between">
+                                <label class="dim-label">Hardware lock switch (disabled)</label>
+                                <switch id="demo-switch-disabled" disabled="true"/>
                             </box>
                             <box class="separator"/>
                             <grid columns="2" gap="12">
@@ -83,12 +81,14 @@
                                     <check-box id="chk-a" checked="true" on-toggle="on_check_toggle">Enable Retina scaling</check-box>
                                     <check-box id="chk-b" mixed="true" on-toggle="on_check_toggle">Mixed selection state</check-box>
                                     <check-box id="chk-c" on-toggle="on_check_toggle">Show layout guides</check-box>
+                                    <check-box id="chk-d" disabled="true">Disabled checkbox</check-box>
                                 </box>
                                 <box class="tight">
                                     <label class="title-4">Radio Buttons</label>
                                     <radio-button id="rad-1" group="pace" checked="true" on-toggle="on_radio_toggle">Balanced</radio-button>
                                     <radio-button id="rad-2" group="pace" on-toggle="on_radio_toggle">High performance</radio-button>
                                     <radio-button id="rad-3" group="pace" on-toggle="on_radio_toggle">Power saver</radio-button>
+                                    <radio-button id="rad-4" group="pace" disabled="true">Disabled mode</radio-button>
                                 </box>
                             </grid>
                         </box>
@@ -101,12 +101,17 @@
                             </box>
                             <slider id="demo-slider" min="0" max="100" value="65" on-change="on_slider_change"/>
                             <progress-bar id="demo-progress" fraction="0.65"/>
-                            <box class="row spaced between">
+                            <label class="caption">Indeterminate Activity</label>
+                            <progress-bar id="demo-progress-indet" fraction="-1"/>
+                            <box class="row spaced between wrap-row">
                                 <box class="row tight">
                                     <label>Step Count:</label>
                                     <spin-button id="demo-spin" min="0" max="100" step="5" value="25" on-change="on_spin_change"/>
                                 </box>
-                                <button id="btn-toast-card" icon="notification-symbolic" on-click="on_show_toast">Trigger Toast</button>
+                                <box class="row tight">
+                                    <button id="btn-popover-demo" icon="view-more-symbolic" tooltip="Open anchored popover" on-click="on_demo_popover">Popover</button>
+                                    <button id="btn-toast-card" icon="notification-symbolic" on-click="on_show_toast">Trigger Toast</button>
+                                </box>
                             </box>
                         </box>
 
@@ -122,25 +127,120 @@
                             </box>
                             <label id="dialog-status" class="dim-label wrap-text">Right-click the title bar or any text field for menus.</label>
                         </box>
+
+                        <box id="card-materials" class="card">
+                            <label class="title-3">Surfaces &amp; Opt-In Backdrop Blur</label>
+                            <label class="caption wrap-text">Default app chrome is opaque matte aluminum (Light) or tactile charcoal (Dark). Frosted glass is strictly opt-in.</label>
+                            <grid columns="2" gap="12">
+                                <box class="view material-swatch">
+                                    <label class="title-4">.view Surface</label>
+                                    <label class="caption wrap-text">Crisp document &amp; entry surface (@view-bg)</label>
+                                </box>
+                                <box class="material-well">
+                                    <label class="title-4">Recessed Well</label>
+                                    <label class="caption wrap-text">Inset trough &amp; code surface (@sidebar-bg)</label>
+                                </box>
+                            </grid>
+                            <box class="blur-demo-stage">
+                                <box id="blur-demo-glass" class="blur-demo-glass">
+                                    <label class="blur-demo-title">Opt-In backdrop-blur: 10pt</label>
+                                    <label class="blur-demo-subtitle">Linear-light Gaussian frosted glass over @accent-500 → @accent-700</label>
+                                </box>
+                            </box>
+                            <box class="row spaced between wrap-row">
+                                <label class="caption wrap-text">Open a separate translucent window without overriding default chrome.</label>
+                                <button id="btn-glass-window" icon="view-fullscreen-symbolic" on-click="on_open_glass_window">Preview Glass Window</button>
+                            </box>
+                        </box>
                     </box>
                 </scroll-view>
 
                 <scroll-view id="page-inputs">
                     <box class="content-area">
                         <box id="card-text-inputs" class="card">
-                            <label class="title-3">Text &amp; Search Entries</label>
+                            <label class="title-3">Text, Search &amp; Validation</label>
                             <label class="caption wrap-text">Type directly into the field and press Enter to submit.</label>
                             <text-field id="demo-text" placeholder="Type a window note..." on-input="on_text_input" on-submit="on_text_submit"/>
+                            <text-field id="demo-text-disabled" placeholder="Disabled text field" disabled="true"/>
                             <label id="text-echo" class="dim-label wrap-text">Live value: (empty)</label>
                             <box class="separator"/>
-                            <label class="title-4">Segmented Buttons</label>
+                            <label class="title-4">Segmented Density Switcher</label>
                             <mode-buttons id="density-mode" items="Compact|Comfortable|Spacious" selected="1" on-change="on_density_change"/>
                             <label id="density-label" class="caption">Layout density: Comfortable</label>
                         </box>
 
-                        <box id="card-hig" class="card">
-                            <label class="title-3">Keyboard &amp; Pointer Behavior</label>
-                            <label class="dim-label wrap-text">Buttons activate only when released inside their bounds. Press Tab or Shift+Tab to move focus between controls.</label>
+                        <box id="card-navigation" class="card">
+                            <label class="title-3">TabBar &amp; Selectable List</label>
+                            <box class="tab-bar">
+                                <box id="tab-overview" class="tab active" on-click="on_tab_overview">
+                                    <label>Overview</label>
+                                </box>
+                                <box id="tab-details" class="tab" on-click="on_tab_details">
+                                    <label>Details</label>
+                                </box>
+                                <box id="tab-activity" class="tab" on-click="on_tab_activity">
+                                    <label>Activity</label>
+                                </box>
+                            </box>
+                            <label id="tab-bar-status" class="dim-label">Active tab: Overview</label>
+                            <box class="separator"/>
+                            <list-box id="demo-list">
+                                <box id="list-item-1" checked="true" on-click="on_list_item_1">
+                                    <icon name="starred-symbolic" size="16"/>
+                                    <label>Selected row (checked)</label>
+                                </box>
+                                <box id="list-item-2" on-click="on_list_item_2">
+                                    <icon name="document-open-symbolic" size="16"/>
+                                    <label>Standard selectable row</label>
+                                </box>
+                                <box id="list-item-3" disabled="true">
+                                    <icon name="action-unavailable-symbolic" size="16"/>
+                                    <label>Disabled row</label>
+                                </box>
+                            </list-box>
+                        </box>
+
+                        <box id="card-feedback" class="card">
+                            <label class="title-3">InfoBars &amp; Semantic Badges</label>
+                            <box class="info-bar info">
+                                <icon name="dialog-information-symbolic" size="16"/>
+                                <label class="wrap-text">Info — Semantic tokens morph in 160 ms linear light.</label>
+                            </box>
+                            <box class="info-bar success">
+                                <icon name="object-select-symbolic" size="16"/>
+                                <label class="wrap-text">Success — All changes saved cleanly to disk.</label>
+                            </box>
+                            <box class="info-bar warning">
+                                <icon name="dialog-warning-symbolic" size="16"/>
+                                <label class="wrap-text">Warning — Low storage space on target volume.</label>
+                            </box>
+                            <box class="info-bar error">
+                                <icon name="dialog-error-symbolic" size="16"/>
+                                <label class="wrap-text">Error — Connection refused by remote host.</label>
+                            </box>
+                            <box class="separator"/>
+                            <box class="row tight wrap-row">
+                                <label class="badge">Accent</label>
+                                <label class="badge neutral">Neutral</label>
+                                <label class="badge success">Success</label>
+                                <label class="badge warning">Warning</label>
+                                <label class="badge destructive">Destructive</label>
+                            </box>
+                            <box class="row tight">
+                                <label class="caption">Shortcut:</label>
+                                <label class="keycap">Cmd</label>
+                                <label class="keycap">Shift</label>
+                                <label class="keycap">K</label>
+                            </box>
+                        </box>
+
+                        <box id="card-placeholder" class="card">
+                            <label class="title-3">Empty State Placeholder</label>
+                            <box class="placeholder">
+                                <icon name="folder-symbolic" size="32"/>
+                                <label class="title-3">No Items Found</label>
+                                <label class="dim-label wrap-text">Create a new document or adjust your filter to see items here.</label>
+                            </box>
                         </box>
                     </box>
                 </scroll-view>
@@ -155,13 +255,18 @@
                             <box class="separator"/>
                             <label class="wrap-text">Body Regular 13pt — Standard body text for interface copy.</label>
                             <label class="caption wrap-text">Caption 11pt — Secondary labels and helper text.</label>
-                            <box class="row spaced">
+                            <box class="row tight wrap-row">
                                 <label class="accent-label">Aqua Accent Highlight</label>
                                 <label class="badge">GLYF</label>
+                                <label class="badge neutral">Inter</label>
+                                <label class="keycap">Ctrl</label>
+                                <label class="keycap">F</label>
                             </box>
                             <box class="code-well">
                                 <label class="monospace wrap-text">ui_set_text("status-event", "Hello from Kahlua 5.5")</label>
                             </box>
+                            <box class="separator"/>
+                            <label class="caption wrap-text">HIG Spacing Rhythm — 6pt / 12pt grid, unified 28pt inline controls, 44pt CSD HeaderBar, and 3 / 4 / 6 / 8 / pill corner radii.</label>
                         </box>
                     </box>
                 </scroll-view>
@@ -262,5 +367,14 @@
                 </scroll-view>
             </stack>
         </split-pane>
+
+        <box id="demo-popover" class="card demo-popover hidden">
+            <label class="title-4">Anchored Popover</label>
+            <label class="caption wrap-text">Positioned declaratively with flip, shift, and 115 ms fade.</label>
+            <box class="row tight between">
+                <label class="badge success">115 ms</label>
+                <button id="btn-popover-close" class="suggested" on-click="on_close_popover">Done</button>
+            </box>
+        </box>
     </overlay>
 </window>
