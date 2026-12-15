@@ -48,13 +48,14 @@
 .blur-demo-stage {
     background: linear-gradient(horizontal, @accent-500, @accent-700);
     border-radius: 6pt;
+    overflow: clip;
     padding: 14pt;
     align: center;
     justify: center;
 }
 
 .blur-demo-glass {
-    backdrop-filter: blur(10pt) saturate(160%);
+    backdrop-filter: blur(22pt) saturate(190%);
     background: @glass-bg;
     border: 1pt @glass-border;
     inner-highlight: 1pt @glass-highlight;
