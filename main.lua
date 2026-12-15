@@ -466,11 +466,11 @@ function on_open_glass_window()
         .. '<overlay><box class="col glass-body">'
         .. '<box class="col glass glass-card">'
         .. '<label class="glass-title">Opt-In Flat Vibrant Glass</label>'
-        .. '<label class="glass-copy">This secondary window opts into backdrop-filter: blur(22pt) saturate(190%) with a flat .glass card while Showcase keeps default matte chrome.</label>'
-        .. '<box class="row tight"><label class="badge">blur(22pt) saturate(190%)</label><label class="badge success">Flat .glass</label></box>'
+        .. '<label class="glass-copy">This secondary window opts into backdrop-filter: blur(22pt) saturate(128%) brightness(96%) with a flat .glass card while Showcase keeps default matte chrome.</label>'
+        .. '<box class="row tight"><label class="badge">blur(22pt) saturate(128%)</label><label class="badge success">Flat .glass</label></box>'
         .. '</box>'
         .. '</box></overlay></window>'
-    local css = "window { backdrop-filter: blur(22pt) saturate(190%); background: @glass-bg; }\n"
+    local css = "window { backdrop-filter: blur(22pt) saturate(128%) brightness(96%); background: @glass-bg; }\n"
         .. "header-bar { background: @glass-bg; color: @text-primary; border-bottom: 1pt @glass-border; }\n"
         .. ".glass-body { padding: 16pt; gap: 10pt; grow: 1; }\n"
         .. ".glass-card { padding: 14pt; gap: 8pt; }\n"

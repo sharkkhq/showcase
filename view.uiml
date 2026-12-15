@@ -143,7 +143,7 @@
                             </grid>
                             <box class="blur-demo-stage">
                                 <box id="blur-demo-glass" class="blur-demo-glass">
-                                    <label class="blur-demo-title">Opt-In backdrop-filter: blur(22pt) saturate(190%)</label>
+                                    <label class="blur-demo-title">Opt-In backdrop-filter: blur(22pt) saturate(128%) brightness(96%)</label>
                                     <label class="blur-demo-subtitle">Flat vibrant optical glass (@glass-bg) over @accent-500 → @accent-700</label>
                                 </box>
                             </box>
